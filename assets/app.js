@@ -1,4 +1,4 @@
-const DATA_URL = "./data/draft-data.json";
+const DATA_URL = "./assets/data/draft-data.json";
 
 const METRICS = {
   era: {
