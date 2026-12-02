@@ -22,7 +22,7 @@
       <section class="hero page-wrap" aria-labelledby="page-title">
         <div class="hero-copy">
           <p class="eyebrow">KBO 신인 드래프트 <span>·</span> 기록 탐색</p>
-          <h1 id="page-title">고교 투수 성적은<br /><em>지명 순번과 얼마나 맞을까?</em></h1>
+          <h1 id="page-title">고교 투수 성적은<br /><em>지명 순번과 어떤 관계가 있을까?</em></h1>
           <p class="hero-deck">그래프에서 선수를 선택해 고교 기록과 실제 지명 결과를 확인합니다.</p>
         </div>
         <div class="hero-aside" aria-label="그래프 안내">
@@ -97,10 +97,13 @@
         </div>
       </section>
 
-      <section id="relation-section" class="method-section page-wrap" aria-labelledby="method-title" hidden>
+      <section id="relation-section" class="method-section page-wrap" aria-labelledby="method-title">
         <div class="method-card">
           <div class="method-title"><h2 id="method-title">지명 순번과 기록의 관계</h2></div>
-          <div class="method-copy"><p id="relationship-summary"></p></div>
+          <div class="method-copy">
+            <p id="relationship-summary"></p>
+            <p class="method-note">그래프의 관계 정도 수치는 Spearman ρ로, 지명 순번과 기록의 순위 관계 방향과 강도를 나타내며 −1에서 1 사이입니다. ±1에 가까울수록 관계가 강하고, 0에 가까울수록 약합니다.</p>
+          </div>
         </div>
       </section>
     </main>

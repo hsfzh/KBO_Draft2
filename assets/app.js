@@ -58,7 +58,6 @@ const el = {
   chartTitle: document.querySelector("#chart-title"),
   sampleCount: document.querySelector("#sample-count"),
   chart: document.querySelector("#draft-chart"),
-  relationSection: document.querySelector("#relation-section"),
   relationshipSummary: document.querySelector("#relationship-summary"),
   correlationSummary: document.querySelector("#correlation-summary"),
   metricExplanation: document.querySelector("#metric-explanation"),
@@ -271,7 +270,6 @@ function renderChart() {
   const xValues = players.map((player) => Number(player.pick));
   const yValues = players.map((player) => Number(player[metric.key]));
   const correlation = spearmanCorrelation(xValues, yValues);
-  const current = currentPlayer();
 
   el.chartPeriod.textContent = `${state.year}년 · 고교 기록 ${yearData.recordPeriod}`;
   el.chartTitle.textContent = metric.title;
@@ -295,7 +293,6 @@ function renderChart() {
     : Math.abs(correlation) < 0.1
       ? `${state.year}년 전체 선수에서는 ${metric.label}와 지명 순번의 뚜렷한 경향이 보이지 않습니다.`
       : `${state.year}년 전체 선수에서는 지명 순번이 늦어질수록 ${metric.label} 값이 ${correlation > 0 ? "높아지는" : "낮아지는"} 경향입니다.`;
-  setHidden(el.relationSection, !current);
   setPressed(el.metricButtons, state.metric, "metric");
   drawScatter(players, metric);
 }
