@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f4ef" />
+    <meta name="description" content="KBO 신인 드래프트 고교 투수 기록을 연도별 그래프로 탐색합니다." />
+    <title>고교 투수 성적은 지명 순번과 얼마나 맞을까? · KBO Draft</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="#top" aria-label="KBO Draft 맨 위로">
+        <span class="wordmark-mark" aria-hidden="true">K</span>
+        <span>KBO <span class="wordmark-light">DRAFT EXPLORER</span></span>
+      </a>
+      <div class="topbar-note"><span class="status-dot"></span> 연도별 고교 투수 기록 · 2026—2027</div>
+    </header>
+
+    <main id="top">
+      <section class="hero page-wrap" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">KBO 신인 드래프트 <span>·</span> 기록 탐색</p>
+          <h1 id="page-title">고교 투수 성적은<br /><em>지명 순번과 얼마나 맞을까?</em></h1>
+          <p class="hero-deck">그래프에서 선수를 선택해 고교 기록과 실제 지명 결과를 확인합니다.</p>
+        </div>
+        <div class="hero-aside" aria-label="그래프 안내">
+          <span class="aside-label">점 하나는 선수 한 명</span>
+          <p>점을 누르면<br />기록과 지명 순번을<br />볼 수 있습니다.</p>
+          <span class="aside-index">01 <i>—</i> 02</span>
+        </div>
+        <div class="hero-rule" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      </section>
+
+      <section id="pattern-section" class="pattern-section page-wrap" aria-labelledby="pattern-title">
+        <div class="section-heading">
+          <div class="section-number">01</div>
+          <div>
+            <p class="eyebrow">선수 기록 탐색</p>
+            <h2 id="pattern-title">전체 선수 기록</h2>
+            <p class="section-intro">모든 선수를 표시합니다. 점을 선택하면 해당 선수의 기록이 나옵니다.</p>
+          </div>
+        </div>
+
+        <div class="chart-panel">
+          <div class="chart-header explorer-chart-header">
+            <div>
+              <p class="eyebrow" id="chart-period"></p>
+              <h3 id="chart-title">평균자책점과 지명 순번</h3>
+            </div>
+            <div class="chart-header-side">
+              <span class="sample-pill" id="sample-count">전체 0명</span>
+              <div class="segmented" role="group" aria-label="드래프트 연도">
+                <button class="year-button" type="button" data-year="2027" aria-pressed="true">2027</button>
+                <button class="year-button" type="button" data-year="2026" aria-pressed="false">2026</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="metric-switch" role="group" aria-label="비교할 기록 지표">
+            <button type="button" class="metric-button" data-metric="era" aria-pressed="true">평균자책점</button>
+            <button type="button" class="metric-button" data-metric="strikeoutRate" aria-pressed="false">탈삼진율</button>
+            <button type="button" class="metric-button" data-metric="walkRate" aria-pressed="false">볼넷률</button>
+            <button type="button" class="metric-button" data-metric="whip" aria-pressed="false">WHIP</button>
+          </div>
+
+          <section id="player-card" class="player-card explorer-player-card" hidden aria-labelledby="player-name">
+            <div class="player-card-head">
+              <div class="player-monogram" id="player-monogram" aria-hidden="true">—</div>
+              <div>
+                <p class="eyebrow">고교 투수 기록</p>
+                <h3 id="player-name" tabindex="-1">선수 기록</h3>
+                <p id="player-school" class="player-school"></p>
+              </div>
+            </div>
+            <div class="stat-grid" id="stat-grid"></div>
+            <div id="outcome" class="outcome-card explorer-outcome" hidden aria-live="polite">
+              <div class="outcome-copy">
+                <p class="eyebrow">지명 결과</p>
+                <p class="outcome-line"><strong id="outcome-pick"></strong><span id="outcome-team"></span></p>
+              </div>
+            </div>
+          </section>
+
+          <div class="chart-area">
+            <div id="draft-chart" role="group" aria-label="연도별 전체 선수의 기록과 지명 순번 산점도"></div>
+          </div>
+          <div class="chart-bottomline">
+            <p id="correlation-summary" class="correlation-summary"></p>
+            <p id="metric-explanation" class="metric-explanation"></p>
+          </div>
+          <div class="chart-legend chart-legend-states">
+            <span class="legend-item"><span class="legend-selected" aria-hidden="true"></span> 선택한 선수</span>
+            <span class="legend-item"><span class="legend-dot" aria-hidden="true"></span> 확인한 선수</span>
+            <span class="legend-item"><span class="legend-unseen" aria-hidden="true"></span> 아직 안 본 선수</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="relation-section" class="method-section page-wrap" aria-labelledby="method-title" hidden>
+        <div class="method-card">
+          <div class="method-title"><h2 id="method-title">지명 순번과 기록의 관계</h2></div>
+          <div class="method-copy"><p id="relationship-summary"></p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer page-wrap">
+      <span>KBO DRAFT EXPLORER</span>
+      <span>고교 기록과 지명 순번</span>
+    </footer>
+    <div id="load-error" class="load-error" role="alert" hidden></div>
+  </body>
+</html>
